@@ -135,8 +135,17 @@ def three():
 
 @app.route("/testDB")
 def testDB():
-    count = mongo.db.dataStuff.count_documents({})
-    return {"total_documents": count}
+    print("Starting database test", flush=True)
+
+    try:
+        count = mongo.db.dataStuff.count_documents({})
+        print("Database test successful", flush=True)
+
+        return {"total_documents": count}
+
+    except Exception as e:
+        app.logger.exception("Database test failed")
+        return {"error": "Database test failed"}, 500
 
 
 @app.route("/four")
