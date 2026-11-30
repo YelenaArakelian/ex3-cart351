@@ -133,6 +133,11 @@ def three():
 : { "$in" : positive_moods } })
  return({"results":results})
 
+@app.route("/testDB")
+def testDB():
+    count = mongo.db.dataStuff.count_documents({})
+    return {"total_documents": count}
+
 
 @app.route("/four")
 def four():
