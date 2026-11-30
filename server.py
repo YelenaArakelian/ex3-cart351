@@ -133,20 +133,6 @@ def three():
 : { "$in" : positive_moods } })
  return({"results":results})
 
-@app.route("/testDB")
-def testDB():
-    print("Starting database test", flush=True)
-
-    try:
-        count = mongo.db.dataStuff.count_documents({})
-        print("Database test successful", flush=True)
-
-        return {"total_documents": count}
-
-    except Exception as e:
-        app.logger.exception("Database test failed")
-        return {"error": "Database test failed"}, 500
-
 
 @app.route("/four")
 def four():
@@ -177,5 +163,8 @@ def six():
      
      return({"results":"not yet done"})
 
-app.run(debug = True)
+if __name__ == "__main__":
+    #app.run()
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port="port")
 
